@@ -1,0 +1,58 @@
+# Prometheus — sample scrape config (fictional demo)
+
+# Sample-only configuration. All targets are fictional example hosts.
+# Do not copy into production without reviewing scrape intervals,
+# retention and alerting against the real environment.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager.example.local:9093
+
+rule_files:
+  - sample-alerts.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - localhost:9090
+
+  - job_name: node
+    static_configs:
+      - targets:
+          - app.example.local:9100
+          - db.example.local:9100
+
+  - job_name: web
+    static_configs:
+      - targets:
+          - app.example.local:8080
+        labels:
+          app: demo-web
+
+  - job_name: mysql
+    static_configs:
+      - targets:
+          - db.example.local:9104
+        labels:
+          app: demo-mysql
+
+  - job_name: redis
+    static_configs:
+      - targets:
+          - cache.example.local:9121
+        labels:
+          app: demo-redis
+
+  - job_name: nginx
+    static_configs:
+      - targets:
+          - lb.example.local:9113
+        labels:
+          app: demo-nginx
